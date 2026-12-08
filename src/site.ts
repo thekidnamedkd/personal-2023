@@ -3,8 +3,9 @@
 export const SITE = process.env.SITE_URL ?? "https://kevin-davis.com";
 export const NAME = "Kevin Davis";
 export const TAGLINE = "fullstack dev with analogue interests.";
-// Built from NAME and TAGLINE: search results, link previews, llms.txt and the JSON-LD show it.
-export const DESCRIPTION = `${NAME}, ${TAGLINE}`;
+// Search results, link previews, llms.txt and the JSON-LD show it. The title already
+// carries NAME, so it is the tagline alone (the same string: edit TAGLINE to change both).
+export const DESCRIPTION = TAGLINE;
 
 /** Profiles elsewhere: the footer icons, llms.txt and the JSON-LD `sameAs` all read this. */
 export const PROFILES = [

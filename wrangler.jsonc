@@ -5,5 +5,9 @@
   // Static files only; no Worker code.
   "assets": { "directory": "./dist", "not_found_handling": "404-page" },
   // shortcut: serves on workers.dev until kevin-davis.com's DNS moves to Cloudflare; then add
-  // "routes": [{ "pattern": "kevin-davis.com", "custom_domain": true }]
+  // "routes": [
+  //   { "pattern": "kevin-davis.com", "custom_domain": true },
+  //   { "pattern": "www.kevin-davis.com", "custom_domain": true },
+  // ]
+  // Plus a Cloudflare redirect rule from www to the apex, so old www links still land.
 }

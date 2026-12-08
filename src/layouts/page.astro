@@ -42,6 +42,10 @@ const person = {
     <meta property="og:title" content={NAME} />
     <meta property="og:description" content={DESCRIPTION} />
     <meta property="og:url" content={url} />
+    {/* shortcut: the logo as a small square card; a 1200x630 image can replace it after the design pass. */}
+    <meta property="og:image" content={new URL("/assets/kd_logo.png", SITE).href} />
+    <meta property="og:image:alt" content="The kd logo" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />

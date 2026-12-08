@@ -1,5 +1,6 @@
 // This site's address and name: canonical URLs, the sitemap and share tags all read them.
-export const SITE = "https://kevin-davis.com";
+// SITE_URL overrides it for a test deploy, so previews there fetch their own share image.
+export const SITE = process.env.SITE_URL ?? "https://kevin-davis.com";
 export const NAME = "Kevin Davis";
 export const TAGLINE = "fullstack dev with analogue interests.";
 // Built from NAME and TAGLINE: search results, link previews, llms.txt and the JSON-LD show it.

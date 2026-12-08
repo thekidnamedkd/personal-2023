@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kd-personal",
+  "account_id": "4e5f4537b07cf9f9ef1fa240525704ff",
   "compatibility_date": "2026-10-01",
   // Static files only; no Worker code.
   "assets": { "directory": "./dist", "not_found_handling": "404-page" },

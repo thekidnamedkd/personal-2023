@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "pnpm tokens && astro dev",
     "build": "pnpm tokens && astro build",
-    "preview": "pnpm build && wrangler dev",
-    "deploy": "pnpm build && wrangler deploy",
+    "preview": "pnpm build && env -u CF_API_TOKEN -u CF_ACCOUNT_ID wrangler dev",
+    "deploy": "pnpm build && env -u CF_API_TOKEN -u CF_ACCOUNT_ID wrangler deploy",
     "check": "pnpm lint && pnpm typecheck && pnpm knip",
     "fix": "pnpm tokens && ultracite fix",
     "knip": "knip",

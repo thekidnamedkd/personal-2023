@@ -7,7 +7,7 @@ import Arena from "../icons/arena.svg";
 import Github from "../icons/github.svg";
 import Mail from "../icons/mail.svg";
 import Spotify from "../icons/spotify.svg";
-import Twitter from "../icons/twitter.svg";
+import X from "../icons/x.svg";
 import { NAME, PROFILES, SITE, TAGLINE } from "../site";
 
 const { title = "kd" } = Astro.props as { title?: string };
@@ -17,7 +17,7 @@ const nav = [
   { label: "Work", href: "/" },
   { label: "Snapshot", href: "/snapshot/" },
 ];
-const ICONS = { GitHub: Github, Twitter, Spotify, "Are.na": Arena };
+const ICONS = { GitHub: Github, X, Spotify, "Are.na": Arena };
 const social = PROFILES.map((p) => ({ ...p, Icon: ICONS[p.label] }));
 // schema.org: who this site is about, and where else they are.
 const person = {
@@ -68,7 +68,7 @@ const person = {
           </a>
           <div class="flex flex-col items-start pl-3 lg:pl-6">
             <p class="font-heading m-0 text-2xl font-extrabold lg:text-4xl">{NAME}</p>
-            <a class="text-ink text-sm leading-none no-underline lg:text-base" href="https://twitter.com/thekidnamedkd">@thekidnamedkd</a>
+            <a class="text-ink text-sm leading-none no-underline lg:text-base" href="https://x.com/thekidnamedkd">@thekidnamedkd</a>
             <div class="border-ink w-full border-b"></div>
             <p class="m-0 text-sm lg:text-base">{TAGLINE}</p>
           </div>

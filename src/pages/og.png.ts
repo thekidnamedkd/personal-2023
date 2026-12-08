@@ -18,7 +18,9 @@ const div = (style: Record<string, unknown>, children?: unknown) => ({
   props: { style: { display: "flex", ...style }, children },
 });
 
-// The share card: the site's window on its desk, drawn at build time. Satori cannot read woff2, so W95FA's .otf sets all of it.
+// The share card: the site's window on its desk, drawn at build time. Everything sits in the
+// centre 630px, because WhatsApp, Messenger and the iOS lock screen crop it to a centre square.
+// Satori cannot read woff2, so W95FA's .otf sets all of it.
 export const GET: APIRoute = async () => {
   const [font, logo] = await Promise.all([
     readFile("public/fonts/w95fa.otf"),
@@ -41,32 +43,26 @@ export const GET: APIRoute = async () => {
             flex: 1,
             boxSizing: "border-box",
             flexDirection: "column",
-            justifyContent: "space-between",
-            padding: 48,
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 20,
             background: C.window,
             border: `4px solid ${C.ink}`,
             boxShadow: "12px 12px 0 rgba(0,0,0,0.12)",
           },
           [
-            div({ alignItems: "center", gap: 48 }, [
-              {
-                type: "img",
-                props: {
-                  src: `data:image/png;base64,${logo.toString("base64")}`,
-                  width: 260,
-                  height: 260,
-                },
+            {
+              type: "img",
+              props: {
+                src: `data:image/png;base64,${logo.toString("base64")}`,
+                width: 200,
+                height: 200,
               },
-              div({ flexDirection: "column", gap: 12 }, [
-                div({ fontSize: 96, lineHeight: 1 }, NAME),
-                div({ borderBottom: `3px solid ${C.ink}`, width: "100%" }),
-                div({ fontSize: 44 }, TAGLINE),
-              ]),
-            ]),
-            div(
-              { justifyContent: "flex-end", fontSize: 32 },
-              new URL(SITE).host
-            ),
+            },
+            div({ fontSize: 88, lineHeight: 1, marginTop: 8 }, NAME),
+            div({ borderBottom: `3px solid ${C.ink}`, width: 520 }),
+            div({ fontSize: 30 }, TAGLINE),
+            div({ fontSize: 22, marginTop: 4 }, new URL(SITE).host),
           ]
         ),
       ]

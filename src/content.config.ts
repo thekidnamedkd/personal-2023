@@ -14,7 +14,11 @@ const groups = (path: string) =>
         z.object({
           title: z.string(),
           href: z.url(),
-          description: z.string().optional(),
+          // House style: descriptions never end in a full stop.
+          description: z
+            .string()
+            .refine((s) => !s.endsWith("."), "drop the final full stop")
+            .optional(),
         })
       ),
     }),

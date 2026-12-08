@@ -5,7 +5,7 @@
   entries:
     - title: Gross Poetry Systems
       href: https://grosspoetry.systems/
-      description: Control surfaces for uncertain machines.
+      description: Control surfaces for uncertain machines
 - id: most-recent
   order: 2
   title: Most Recent

@@ -10,6 +10,8 @@ console.info(`site: ${SITE}`);
 export default defineConfig({
   site: SITE,
   trailingSlash: "always",
+  // Pages load on hover or tap, before the click lands.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

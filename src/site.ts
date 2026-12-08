@@ -3,7 +3,7 @@
 export const SITE = process.env.SITE_URL ?? "https://kevin-davis.com";
 export const NAME = "Kevin Davis";
 // Header, share card, meta description, llms.txt and JSON-LD. The page title carries NAME, so the description is this alone.
-export const TAGLINE = "fullstack dev with analogue interests.";
+export const TAGLINE = "fullstack dev with analogue interests";
 
 /** Profiles elsewhere: the footer icons, llms.txt and the JSON-LD `sameAs` all read this. */
 export const PROFILES = [

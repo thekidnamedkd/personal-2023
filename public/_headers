@@ -1,0 +1,3 @@
+# Static files get a type from their extension but no charset; llms.txt is UTF-8.
+/*.txt
+  Content-Type: text/plain; charset=utf-8

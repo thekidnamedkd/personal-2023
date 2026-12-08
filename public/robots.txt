@@ -1,6 +1,4 @@
-# *
 User-agent: *
 Allow: /
 
-# Host
-Host: https://kevin-davis.com
+Sitemap: https://kevin-davis.com/sitemap-index.xml

@@ -6,7 +6,7 @@ import Github from "../icons/github.svg";
 import Mail from "../icons/mail.svg";
 import Spotify from "../icons/spotify.svg";
 import Twitter from "../icons/twitter.svg";
-import { DESCRIPTION, NAME, SITE } from "../site";
+import { DESCRIPTION, NAME, PROFILES, SITE } from "../site";
 
 const { title = "kd" } = Astro.props as { title?: string };
 const url = new URL(Astro.url.pathname, SITE).href;
@@ -15,12 +15,18 @@ const nav = [
   { label: "Work", href: "/" },
   { label: "Snapshot", href: "/snapshot/" },
 ];
-const social = [
-  { label: "GitHub", href: "https://github.com/thekidnamedkd", Icon: Github },
-  { label: "Twitter", href: "https://twitter.com/thekidnamedkd", Icon: Twitter },
-  { label: "Spotify", href: "https://open.spotify.com/user/kidnamedkd", Icon: Spotify },
-  { label: "Are.na", href: "https://www.are.na/kevin-davis", Icon: Arena },
-];
+const ICONS = { GitHub: Github, Twitter, Spotify, "Are.na": Arena };
+const social = PROFILES.map((p) => ({ ...p, Icon: ICONS[p.label] }));
+// schema.org: who this site is about, and where else they are.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE}/#me`,
+  name: NAME,
+  url: SITE,
+  description: DESCRIPTION,
+  sameAs: PROFILES.map((p) => p.href),
+};
 ---
 
 <!doctype html>
@@ -37,6 +43,8 @@ const social = [
     <meta property="og:description" content={DESCRIPTION} />
     <meta property="og:url" content={url} />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
     <div

@@ -4,6 +4,8 @@
   "account_id": "4e5f4537b07cf9f9ef1fa240525704ff",
   "compatibility_date": "2026-10-01",
   "main": "src/worker.ts",
+  // Keeps the kd-personal.kd-personal.workers.dev address alongside the custom domains, for previews.
+  "workers_dev": true,
   // The Worker runs first so it can redirect www; it hands everything else to the static files.
   "assets": {
     "directory": "./dist",

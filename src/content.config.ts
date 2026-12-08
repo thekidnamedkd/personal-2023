@@ -15,7 +15,6 @@ const groups = (path: string) =>
           title: z.string(),
           href: z.url(),
           description: z.string().optional(),
-          tools: z.string().optional(),
         })
       ),
     }),

@@ -10,12 +10,10 @@ const section = async (name: "work" | "snapshot") => {
     .flatMap(({ data }) => [
       `### ${data.title}`,
       "",
-      ...data.entries.map((e) => {
-        const notes = [e.description, e.tools && `built with ${e.tools}`]
-          .filter(Boolean)
-          .join("; ");
-        return `- [${e.title}](${e.href})${notes ? `: ${notes}` : ""}`;
-      }),
+      ...data.entries.map(
+        (e) =>
+          `- [${e.title}](${e.href})${e.description ? `: ${e.description}` : ""}`
+      ),
       "",
     ]);
 };

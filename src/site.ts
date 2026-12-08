@@ -1,9 +1,9 @@
 // This site's address and name: canonical URLs, the sitemap and share tags all read them.
 export const SITE = "https://kevin-davis.com";
 export const NAME = "Kevin Davis";
-// Search results, link previews, llms.txt and the JSON-LD show this.
-export const DESCRIPTION =
-  "Kevin Davis, fullstack dev with analogue interests.";
+export const TAGLINE = "fullstack dev with analogue interests.";
+// Built from NAME and TAGLINE: search results, link previews, llms.txt and the JSON-LD show it.
+export const DESCRIPTION = `${NAME}, ${TAGLINE}`;
 
 /** Profiles elsewhere: the footer icons, llms.txt and the JSON-LD `sameAs` all read this. */
 export const PROFILES = [

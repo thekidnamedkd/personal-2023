@@ -6,7 +6,7 @@ import Github from "../icons/github.svg";
 import Mail from "../icons/mail.svg";
 import Spotify from "../icons/spotify.svg";
 import Twitter from "../icons/twitter.svg";
-import { DESCRIPTION, NAME, PROFILES, SITE } from "../site";
+import { DESCRIPTION, NAME, PROFILES, SITE, TAGLINE } from "../site";
 
 const { title = "kd" } = Astro.props as { title?: string };
 const url = new URL(Astro.url.pathname, SITE).href;
@@ -42,10 +42,11 @@ const person = {
     <meta property="og:title" content={NAME} />
     <meta property="og:description" content={DESCRIPTION} />
     <meta property="og:url" content={url} />
-    {/* shortcut: the logo as a small square card; a 1200x630 image can replace it after the design pass. */}
-    <meta property="og:image" content={new URL("/assets/kd_logo.png", SITE).href} />
-    <meta property="og:image:alt" content="The kd logo" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL("/og.png", SITE).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${NAME}: ${TAGLINE}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
@@ -63,7 +64,7 @@ const person = {
             <p class="font-heading m-0 text-2xl font-extrabold lg:text-4xl">{NAME}</p>
             <a class="text-ink text-sm leading-none no-underline lg:text-base" href="https://twitter.com/thekidnamedkd">@thekidnamedkd</a>
             <div class="border-ink w-full border-b"></div>
-            <p class="m-0 text-sm lg:text-base">fullstack dev with analogue interests.</p>
+            <p class="m-0 text-sm lg:text-base">{TAGLINE}</p>
           </div>
         </div>
         <div class="flex-1"></div>

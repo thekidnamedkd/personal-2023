@@ -68,7 +68,7 @@ const person = {
           </a>
           <div class="flex flex-col items-start pl-3 lg:pl-6">
             <p class="font-heading m-0 text-2xl font-extrabold lg:text-4xl">{NAME}</p>
-            <a class="text-ink text-sm leading-none no-underline lg:text-base" href="https://x.com/thekidnamedkd">@thekidnamedkd</a>
+            <a class="text-ink inline-block text-sm leading-none no-underline lg:text-base pointer-coarse:-my-4 pointer-coarse:py-4" href="https://github.com/thekidnamedkd">@thekidnamedkd</a>
             <div class="border-ink w-full border-b"></div>
             <p class="m-0 text-sm lg:text-base">{TAGLINE}</p>
           </div>
@@ -89,7 +89,7 @@ const person = {
         </nav>
       </header>
 
-      <main transition:animate="fade" transition:name="content" class="retro-scrollbar border-ink bg-panel my-6 w-full border-2 p-3.5 shadow-[inset_0_0_2px_black] sm:min-h-0 sm:flex-1 sm:overflow-y-auto">
+      <main transition:animate="fade" transition:name="content" class="retro-scrollbar border-ink bg-panel relative my-6 w-full border-2 p-3.5 shadow-[inset_0_0_2px_black] sm:min-h-0 sm:flex-1 sm:overflow-y-auto">
         <slot />
       </main>
 

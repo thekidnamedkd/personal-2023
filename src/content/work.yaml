@@ -12,11 +12,8 @@
   entries:
     - title: Aragon App
       href: https://github.com/aragon/app
-      description: Human-centered governance
-    # draft: new entry.
-    - title: Aragon Gov UI Kit
-      href: https://github.com/aragon/gov-ui-kit
-      description: The design system behind it
+      # draft: "Human-centered governance" is the owner's; the design-system half is new (the Gov UI Kit now lives in this repo).
+      description: Human-centered governance, and the design system behind it
     - title: Vessel
       href: https://www.onvessel.world/
       # draft: was "A web3 brand strategy platform"

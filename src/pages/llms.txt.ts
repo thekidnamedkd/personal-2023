@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 
-import { DESCRIPTION, NAME, PROFILES, SITE } from "../site";
+import { NAME, PROFILES, SITE, TAGLINE } from "../site";
 
 const section = async (name: "work" | "snapshot") => {
   const groups = await getCollection(name);
@@ -25,7 +25,7 @@ export const GET: APIRoute = async () => {
   const body = [
     `# ${NAME}`,
     "",
-    `> ${DESCRIPTION}`,
+    `> ${TAGLINE}`,
     "",
     `## Work (${SITE}/)`,
     "",

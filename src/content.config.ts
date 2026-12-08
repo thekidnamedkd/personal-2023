@@ -13,7 +13,8 @@ const groups = (path: string) =>
       entries: z.array(
         z.object({
           title: z.string(),
-          href: z.url(),
+          // Left out when the project's page is gone; the entry stays as history.
+          href: z.url().optional(),
           // House style: descriptions never end in a full stop.
           description: z
             .string()

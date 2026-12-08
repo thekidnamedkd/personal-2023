@@ -10,10 +10,10 @@ const section = async (name: "work" | "snapshot") => {
     .flatMap(({ data }) => [
       `### ${data.title}`,
       "",
-      ...data.entries.map(
-        (e) =>
-          `- [${e.title}](${e.href})${e.description ? `: ${e.description}` : ""}`
-      ),
+      ...data.entries.map((e) => {
+        const label = e.href ? `[${e.title}](${e.href})` : e.title;
+        return `- ${label}${e.description ? `: ${e.description}` : ""}`;
+      }),
       "",
     ]);
 };

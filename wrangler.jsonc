@@ -3,12 +3,16 @@
   "name": "kd-personal",
   "account_id": "4e5f4537b07cf9f9ef1fa240525704ff",
   "compatibility_date": "2026-10-01",
-  // Static files only; no Worker code.
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
-  // shortcut: serves on workers.dev until kevin-davis.com's DNS moves to Cloudflare; then add
-  // "routes": [
-  //   { "pattern": "kevin-davis.com", "custom_domain": true },
-  //   { "pattern": "www.kevin-davis.com", "custom_domain": true },
-  // ]
-  // Plus a Cloudflare redirect rule from www to the apex, so old www links still land.
+  "main": "src/worker.ts",
+  // The Worker runs first so it can redirect www; it hands everything else to the static files.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true,
+  },
+  "routes": [
+    { "pattern": "kevin-davis.com", "custom_domain": true },
+    { "pattern": "www.kevin-davis.com", "custom_domain": true },
+  ],
 }

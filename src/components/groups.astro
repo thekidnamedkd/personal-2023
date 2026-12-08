@@ -4,6 +4,11 @@ import { getCollection } from "astro:content";
 const { collection } = Astro.props as { collection: "work" | "snapshot" };
 const all = await getCollection(collection);
 const groups = all.toSorted((a, b) => a.data.order - b.data.order);
+// Taller on touch screens so neighbouring links are easy to tell apart.
+const titleClass = [
+  "inline-block pointer-coarse:py-2.5",
+  collection === "work" ? "font-heading text-lg xl:text-xl" : "text-base xl:text-lg",
+];
 ---
 
 <div class="flex flex-col items-start gap-5">
@@ -13,19 +18,14 @@ const groups = all.toSorted((a, b) => a.data.order - b.data.order);
         <h2 class="mt-0 mb-3 text-lg lg:text-2xl">{data.title}</h2>
         {data.entries.map((e) => (
           <div class="pb-2">
-            {/* Taller on touch screens so neighbouring links are easy to tell apart. */}
-            <a
-              class:list={[
-                "inline-block pointer-coarse:py-2.5",
-                collection === "work" ? "font-heading text-lg xl:text-xl" : "text-base xl:text-lg",
-              ]}
-              href={e.href}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {e.title}
-              <span class="sr-only">(opens in a new tab)</span>
-            </a>
+            {e.href ? (
+              <a class:list={titleClass} href={e.href} rel="noopener noreferrer" target="_blank">
+                {e.title}
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            ) : (
+              <span class:list={titleClass}>{e.title}</span>
+            )}
             {e.description && <p class="m-0 pl-3 text-base xl:text-lg">{e.description}</p>}
           </div>
         ))}

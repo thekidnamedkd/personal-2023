@@ -8,14 +8,15 @@
     "dev": "pnpm tokens && astro dev",
     "build": "pnpm tokens && astro build",
     "preview": "pnpm build && env -u CF_API_TOKEN -u CF_ACCOUNT_ID wrangler dev",
-    "deploy": "pnpm build && env -u CF_API_TOKEN -u CF_ACCOUNT_ID wrangler deploy",
+    "deploy": "env -u SITE_URL pnpm build && env -u CF_API_TOKEN -u CF_ACCOUNT_ID wrangler deploy",
     "check": "pnpm lint && pnpm typecheck && pnpm knip",
     "fix": "pnpm tokens && ultracite fix",
     "knip": "knip",
     "lint": "pnpm tokens && ultracite check",
     "prepare": "lefthook install",
     "tokens": "tz build",
-    "typecheck": "pnpm tokens && astro sync && tsc --noEmit"
+    "typecheck": "pnpm tokens && astro sync && tsc --noEmit",
+    "deploy:test": "SITE_URL=https://kd-personal.kd-personal.workers.dev pnpm build && env -u CF_API_TOKEN -u CF_ACCOUNT_ID wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

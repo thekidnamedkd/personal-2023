@@ -4,6 +4,9 @@ import { defineConfig } from "astro/config";
 
 import { SITE } from "./src/site.ts";
 
+// Printed so every build log shows which address went into canonicals and share tags.
+console.info(`site: ${SITE}`);
+
 export default defineConfig({
   site: SITE,
   trailingSlash: "always",

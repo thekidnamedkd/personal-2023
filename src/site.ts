@@ -1,5 +1,5 @@
 // This site's address and name: canonical URLs, the sitemap and share tags all read them.
-// SITE_URL overrides it for a test deploy, so previews there fetch their own share image.
+// `pnpm deploy:test` sets SITE_URL so previews there fetch their own share image; `pnpm deploy` clears it.
 export const SITE = process.env.SITE_URL ?? "https://kevin-davis.com";
 export const NAME = "Kevin Davis";
 export const TAGLINE = "fullstack dev with analogue interests.";

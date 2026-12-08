@@ -1,4 +1,3 @@
-# Lines marked "draft" are new or reworded and need the owner's eye.
 - id: now
   order: 1
   title: Now
@@ -12,27 +11,22 @@
   entries:
     - title: Aragon App
       href: https://github.com/aragon/app
-      # draft: "Human-centered governance" is the owner's; the design-system half is new (the Gov UI Kit now lives in this repo).
       description: Human-centered governance, and the design system behind it
     # The site is gone, so the entry has no link.
     - title: Vessel
-      # draft: was "A web3 brand strategy platform"
       description: Brand strategy platform
     - title: IRR Prototype
       href: https://irr.vercel.app/
-      # draft: was "Onchain portfolio tracker for Uniswap V3 LPs"
       description: Portfolio tracker for liquidity providers
 - id: lately
   order: 3
   title: Lately
   entries:
-    # draft: the three Seed Club entries in one; their own sites are gone, seedclub.com is live.
     - title: Seed Club
       href: https://seedclub.com/
       description: A launch platform, a member network and a members' shop
     - title: JOYWORLD
       href: https://www.joy.world/
-      # draft: was "Mixed reality art studio hub using web3 as part of its creative stack"
       description: Hub for a mixed reality art studio
 - id: less-lately
   order: 4
@@ -56,7 +50,6 @@
       href: https://www.kampgrizzly.com/
     - title: Red Bull Music Production Lead
       href: https://www.redbull.com/us-en/events/red-bull-music-presents-portland
-# draft: new tier name, so this entry can move down one.
 - id: long-ago
   order: 6
   title: Long Ago

@@ -1,0 +1,121 @@
+---
+import "../styles.css";
+
+import Arena from "../icons/arena.svg";
+import Github from "../icons/github.svg";
+import Mail from "../icons/mail.svg";
+import Spotify from "../icons/spotify.svg";
+import Twitter from "../icons/twitter.svg";
+import { DESCRIPTION, NAME, SITE } from "../site";
+
+const { title = "kd" } = Astro.props as { title?: string };
+const url = new URL(Astro.url.pathname, SITE).href;
+const path = Astro.url.pathname;
+const nav = [
+  { label: "Work", href: "/" },
+  { label: "Snapshot", href: "/snapshot/" },
+];
+const social = [
+  { label: "GitHub", href: "https://github.com/thekidnamedkd", Icon: Github },
+  { label: "Twitter", href: "https://twitter.com/thekidnamedkd", Icon: Twitter },
+  { label: "Spotify", href: "https://open.spotify.com/user/kidnamedkd", Icon: Spotify },
+  { label: "Are.na", href: "https://www.are.na/kevin-davis", Icon: Arena },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e0ac00" />
+    <title>{title}</title>
+    <meta name="description" content={DESCRIPTION} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={NAME} />
+    <meta property="og:description" content={DESCRIPTION} />
+    <meta property="og:url" content={url} />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div
+      class="retro-scrollbar border-ink bg-window mx-auto my-[2.5dvh] flex min-h-[95dvh] w-[93vw] flex-col items-start justify-between rounded-xs border-2 p-6 shadow-[0_6px_0_rgb(0_0_0/0.12)] sm:my-[5dvh] sm:h-[90dvh] sm:min-h-0 sm:w-[90vw] sm:overflow-y-auto lg:my-[9dvh] lg:h-[82dvh] lg:w-[82vw]"
+    >
+      <header class="flex w-full flex-wrap">
+        <div class="flex items-start">
+          <a aria-label="Home" class="no-underline" href="/">
+            <img alt="" class="h-auto w-37.5" height="150" src="/assets/kd_logo.png" width="150" />
+          </a>
+          <div class="flex flex-col items-start pl-3 lg:pl-6">
+            <p class="font-heading m-0 text-2xl font-extrabold lg:text-4xl">{NAME}</p>
+            <a class="text-ink text-sm leading-none no-underline lg:text-base" href="https://twitter.com/thekidnamedkd">@thekidnamedkd</a>
+            <div class="border-ink w-full border-b"></div>
+            {/* draft: was "fullstack dev, turning {live gas price} gwei into atoms & pixels" */}
+            <p class="m-0 text-sm lg:text-base">fullstack dev, turning ideas into atoms & pixels</p>
+          </div>
+        </div>
+        <div class="flex-1"></div>
+        <nav aria-label="Pages" class="mt-6 flex w-full items-end justify-end gap-2 lg:w-min">
+          {
+            nav.map((item) => (
+              <a
+                aria-current={path === item.href ? "page" : undefined}
+                class:list={["retro-button", path === item.href ? "border-2" : ""]}
+                href={item.href}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+
+      <main class="retro-scrollbar border-ink bg-panel my-6 w-full border-2 p-3.5 shadow-[inset_0_0_2px_black] sm:min-h-0 sm:flex-1 sm:overflow-y-auto">
+        <slot />
+      </main>
+
+      <footer class="ml-auto flex items-center gap-4">
+        {
+          social.map(({ label, href, Icon }) => (
+            <a aria-label={label} class="text-ink hover:text-hover no-underline" href={href} rel="noopener noreferrer" target="_blank">
+              <Icon class="block size-7" />
+            </a>
+          ))
+        }
+        <span class="relative">
+          {/* The address is assembled on click, so it never sits in the page for scrapers. */}
+          <button aria-label="Copy email address" class="text-ink hover:text-hover block cursor-pointer border-0 bg-transparent p-0" data-email type="button">
+            <Mail class="block size-7" />
+          </button>
+          <output class="border-ink bg-panel absolute right-0 bottom-full mb-2 hidden rounded-xs border px-2 py-1 text-xs whitespace-nowrap shadow-[2px_2px_0_black]" data-email-status></output>
+        </span>
+      </footer>
+    </div>
+
+    <script>
+      const button = document.querySelector<HTMLButtonElement>("[data-email]");
+      const status = document.querySelector<HTMLOutputElement>("[data-email-status]");
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      button?.addEventListener("click", async () => {
+        if (!status) {
+          return;
+        }
+        const email = ["whomst", "kevind.xyz"].join("@");
+        clearTimeout(timer);
+        status.classList.remove("hidden");
+        try {
+          await navigator.clipboard.writeText(email);
+          status.textContent = `Copied ${email}`;
+          timer = setTimeout(() => status.classList.add("hidden"), 2000);
+        } catch {
+          // No clipboard: show the address as a mail link and leave it up.
+          const link = document.createElement("a");
+          link.href = `mailto:${email}`;
+          link.textContent = email;
+          status.replaceChildren(link);
+        }
+      });
+    </script>
+  </body>
+</html>

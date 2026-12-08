@@ -1,0 +1,62 @@
+{
+  "color": {
+    "$type": "color",
+    "page": {
+      "$description": "Desk behind the window.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.878, 0.675, 0.0],
+        "hex": "#E0AC00"
+      }
+    },
+    "window": {
+      "$description": "Window frame.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.867, 0.867, 0.867],
+        "hex": "#DDDDDD"
+      }
+    },
+    "panel": {
+      "$description": "Content panel and buttons.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "hex": "#FFFFFF"
+      }
+    },
+    "ink": {
+      "$description": "Text and borders.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.0, 0.0],
+        "hex": "#000000"
+      }
+    },
+    "link": {
+      "$description": "Links at rest.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.039, 0.365, 0.663],
+        "hex": "#0A5DA9"
+      }
+    },
+    "hover": {
+      "$description": "Links and icons under the pointer.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.62, 0.914, 0.478],
+        "hex": "#9EE97A"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": ["W95FA", "sans-serif"]
+    },
+    "heading": {
+      "$value": ["Sysfont", "sans-serif"]
+    }
+  }
+}

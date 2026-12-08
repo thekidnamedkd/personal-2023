@@ -1,34 +1,19 @@
-# KD Personal Site (2023)
+# kevin-davis.com
 
-Personal site built with TypeScript, Vite, React, Base UI + Tailwind.
+Personal site. Astro, Tailwind 4, design tokens built by Terrazzo, served as static files from Cloudflare Workers.
 
-## Stack
-- React 18 + Vite
-- Base UI (headless components)
-- Tailwind CSS
-- TanStack Query
-- Biome
+## Edit content
 
-## Quick Start
+- Work: `src/content/work.yaml`
+- Snapshot: `src/content/snapshot.yaml`
+- Address, name, description: `src/site.ts`
+- Colours and fonts: `tokens/kd.tokens.json` (never the generated `src/tokens.css`)
+
+## Commands
+
 ```bash
-pnpm install
-pnpm dev
+pnpm dev      # local dev server
+pnpm check    # lint, typecheck, unused-code check
+pnpm preview  # build and serve with wrangler
+pnpm deploy   # build and deploy to Cloudflare
 ```
-
-## Scripts
-```bash
-pnpm dev          # local dev server
-pnpm build        # production build
-pnpm serve        # preview build
-pnpm lint         # biome check
-pnpm format       # biome format
-pnpm type-check   # tsc --noEmit
-```
-
-## Commit Hooks
-- `pre-commit` runs Biome check/format and type-check.
-- `pre-push` is a no-op (intentionally light for a personal site).
-
-## Notes
-- Gas price is pulled from Etherscan v2 Gas Oracle (chainid=1).
-- Tailwind utilities live in `src/index.css`.

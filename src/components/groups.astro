@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+
+const { collection } = Astro.props as { collection: "work" | "snapshot" };
+const all = await getCollection(collection);
+const groups = all.toSorted((a, b) => a.data.order - b.data.order);
+---
+
+<div class="flex flex-col items-start gap-5">
+  {
+    groups.map(({ data }) => (
+      <section class="flex flex-col items-start">
+        <h2 class="mt-0 mb-3 text-lg lg:text-2xl">{data.title}</h2>
+        {data.entries.map((e) => (
+          <div class="pb-2">
+            <a class="font-heading text-lg xl:text-xl" href={e.href} rel="noopener noreferrer" target="_blank">
+              {e.title} <span aria-hidden="true">⧉</span>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+            {e.description && <p class="m-0 pl-3 text-base xl:text-lg">{e.description}</p>}
+            {e.tools && (
+              <p class="m-0 pl-7.5 text-sm leading-normal xl:text-base">
+                <span aria-hidden="true">∿&nbsp;&nbsp;&nbsp;</span>
+                {e.tools}
+              </p>
+            )}
+          </div>
+        ))}
+      </section>
+    ))
+  }
+</div>

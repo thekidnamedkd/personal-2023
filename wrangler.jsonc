@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kd-personal",
+  "compatibility_date": "2026-10-01",
+  // Static files only; no Worker code.
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  // shortcut: serves on workers.dev until kevin-davis.com's DNS moves to Cloudflare; then add
+  // "routes": [{ "pattern": "kevin-davis.com", "custom_domain": true }]
+}

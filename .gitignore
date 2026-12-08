@@ -15,3 +15,7 @@ dist-ssr
 
 # Claude Code
 .claude
+
+# Astro and Cloudflare
+.astro
+.wrangler

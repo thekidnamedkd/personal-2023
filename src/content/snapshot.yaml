@@ -1,0 +1,42 @@
+- id: reading
+  order: 1
+  title: Reading List
+  entries:
+    - title: Pablo Neruda - The Captain's Verses
+      href: https://www.goodreads.com/book/show/11320.The_Captain_s_Verses
+    - title: "Alexander Galloway - The Exploit: A Theory of Networks"
+      href: https://www.goodreads.com/book/show/1065453.The_Exploit
+    - title: "Ruth Catlow & Penny Rafferty - Radical Friends: Decentralised Autonomous Organisations and the Arts"
+      href: https://www.furtherfield.org/radical-friends-book/
+    - title: William Carlos Williams - Poesía Reunida
+      href: https://www.goodreads.com/book/show/34811965-poes-a-reunida
+    - title: Lauren Berlant - Cruel Optimism
+      href: https://www.goodreads.com/en/book/show/11347563-cruel-optimism
+- id: podcasts
+  order: 2
+  title: Podcasts
+  entries:
+    - title: UFO - Create What's Missing with Public Assembly - losingmyego, 0xTranqui, Salief Lewis
+      href: https://open.spotify.com/episode/2DymCQvMXOrPlv9k2x92kf?si=51bf0a75c6a841c1
+    - title: The Joy of Why - Is There Math Beyond the Equal Sign?
+      href: https://open.spotify.com/episode/0H8milCjFYH1hngOryk1bA?si=2d7728af5a784ed2
+    - title: COMPLEXITY - Alison Gopnik on Child Development, Elderhood, Caregiving, and A.I.
+      href: https://open.spotify.com/episode/6KqPEjWF51IU2Px4xI0Izr?si=8b49a7af75f249e8
+    - title: On The Media - It's a Machine's World
+      href: https://open.spotify.com/episode/4YqDomwss013fXG34NB62A?si=O5xtbTrQSPOnfy8eU2FhEg
+    - title: "NO SKIPS with Jinx and Shea - Lil' Kim 'Hard Core' | Vol. 1 Ep. 3"
+      href: https://open.spotify.com/episode/0L7dIdTSjyVfTIa2uJiquG?si=851ad98add67409a
+- id: around
+  order: 3
+  title: Around
+  entries:
+    - title: Was ist die c-base?
+      href: https://youtu.be/NDC7tZv9E6M
+    - title: Folklore (Rafa) - The Sequence
+      href: https://folklore.mirror.xyz/Urj78CpaE8_flb0hUj_1AOGfSevCL9ysqob3pa_JHIM
+    - title: Okay Kaya - Spinal Tap (Official Video)
+      href: https://youtu.be/oiDKH4tJmmI
+    - title: YIN AIWEN - ON PLATFORM DESIGN, PART I-V
+      href: https://so-far.xyz/contributors/yin-aiwen
+    - title: Public Assembly Github Repo
+      href: https://github.com/public-assembly

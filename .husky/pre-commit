@@ -1,4 +1,0 @@
-pnpm biome check --write src
-pnpm biome format --write src
-pnpm type-check:turbo
-git add -A

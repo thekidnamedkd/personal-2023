@@ -1,0 +1,71 @@
+# Lines marked "draft" are new or reworded and need the owner's eye.
+- id: now
+  order: 1
+  title: Now
+  entries:
+    # draft: new entry; the description is the GPS tagline.
+    - title: Gross Poetry Systems
+      href: https://grosspoetry.systems/
+      description: Control surfaces for uncertain machines.
+    - title: Vessel
+      href: https://www.onvessel.world/
+      # draft: was "A web3 brand strategy platform"
+      description: A brand strategy platform
+      tools: Next.js 13, SWR, Prisma, Postgres (Supabase), Tailwind, GraphQL, Zod, React Hook Form
+    - title: IRR Prototype
+      href: https://irr.vercel.app/
+      # draft: was "Onchain portfolio tracker for Uniswap V3 LPs"
+      description: Portfolio tracker for Uniswap V3 liquidity providers
+      tools: Uniswap SDK, Next.js 13, React Context API, Tailwind, Radix, CVA
+- id: most-recent
+  order: 2
+  title: Most Recent
+  entries:
+    - title: "Seed Club: Launch"
+      href: https://launch.seedclub.xyz/
+      # draft: was "DAO launch platform based on Nouns Builder, Public Assembly tooling"
+      description: Launch platform for member-run organisations, built on Nouns Builder and Public Assembly tooling
+      tools: Next.js, Docker, React Query, SIWE, Apollo, GQL
+    - title: "Seed Club: Member Network"
+      href: https://members.seedclub.xyz/
+      description: Community media platform for a post-Discord world
+      tools: Next.js, SWR, NextAuth, Chakra, Postgres
+    - title: "Seed Club: Club Goods"
+      href: https://clubgoods.xyz/
+      # draft: was a copy of Launch's description; this guesses from the tools. Owner to confirm.
+      description: A members' shop on Shopify
+      # draft: was "Next.js, Lit Protocol, iron-session, web3 Shopify API"
+      tools: Next.js, Lit Protocol, iron-session, Shopify API
+    - title: JOYWORLD
+      href: https://www.joy.world/
+      # draft: was "Mixed reality art studio hub using web3 as part of its creative stack"
+      description: Hub for a mixed reality art studio
+      tools: React app overhaul, 3D modeling, XR tooling, AWS (S3, Lambda, EventBridge)
+- id: lately
+  order: 3
+  title: Lately
+  entries:
+    - title: Public Assembly DAO Contributor
+      href: https://www.public---assembly.com/about
+    - title: Developer DAO Member
+      href: https://cryptosociety.notion.site/Crypto-Culture-Society-6a8dd5ee05b04684998b5206ae842195
+    - title: ConsenSys Ethereum Certified
+      href: https://courses.consensys.net/courses/blockchain-developer-bootcamp-registration-2021
+    - title: "Songcamp: Elektra Developer"
+      href: https://elektra.camp/
+    - title: KERNEL KB3 Fellow
+      href: https://www.kernel.community/
+- id: less-lately
+  order: 4
+  title: Less Lately
+  entries:
+    - title: Kamp Grizzly Production Assistant
+      href: https://www.kampgrizzly.com/
+    - title: Red Bull Music Production Lead
+      href: https://www.redbull.com/us-en/events/red-bull-music-presents-portland
+- id: awhile-ago
+  order: 5
+  title: Awhile Ago
+  entries:
+    - title: National Publicist & Artist Manager
+      href: https://www.tellallyourfriendspr.com/allartists

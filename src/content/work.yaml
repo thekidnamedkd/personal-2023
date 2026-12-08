@@ -10,10 +10,9 @@
   order: 2
   title: Most Recent
   entries:
-    # draft: new entry; nearly three years at Aragon.
     - title: Aragon App
       href: https://github.com/aragon/app
-      description: Governance for organisations their members run
+      description: Human-centered governance
     # draft: new entry.
     - title: Aragon Gov UI Kit
       href: https://github.com/aragon/gov-ui-kit

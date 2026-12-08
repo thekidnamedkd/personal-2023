@@ -45,7 +45,7 @@ export const GET: APIRoute = async () => {
             padding: 48,
             background: C.window,
             border: `4px solid ${C.ink}`,
-            boxShadow: "0 12px 0 rgba(0,0,0,0.12)",
+            boxShadow: "12px 12px 0 rgba(0,0,0,0.12)",
           },
           [
             div({ alignItems: "center", gap: 48 }, [

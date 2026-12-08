@@ -13,8 +13,17 @@ const groups = all.toSorted((a, b) => a.data.order - b.data.order);
         <h2 class="mt-0 mb-3 text-lg lg:text-2xl">{data.title}</h2>
         {data.entries.map((e) => (
           <div class="pb-2">
-            <a class="font-heading text-lg xl:text-xl" href={e.href} rel="noopener noreferrer" target="_blank">
-              {e.title} <span aria-hidden="true">⧉</span>
+            {/* Taller on touch screens so neighbouring links are easy to tell apart. */}
+            <a
+              class:list={[
+                "inline-block pointer-coarse:py-2.5",
+                collection === "work" ? "font-heading text-lg xl:text-xl" : "text-base xl:text-lg",
+              ]}
+              href={e.href}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {e.title}
               <span class="sr-only">(opens in a new tab)</span>
             </a>
             {e.description && <p class="m-0 pl-3 text-base xl:text-lg">{e.description}</p>}

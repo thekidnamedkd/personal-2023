@@ -73,7 +73,7 @@ const person = {
             nav.map((item) => (
               <a
                 aria-current={path === item.href ? "page" : undefined}
-                class:list={["retro-button", path === item.href ? "border-2" : ""]}
+                class="retro-button"
                 href={item.href}
               >
                 {item.label}
@@ -90,14 +90,14 @@ const person = {
       <footer class="ml-auto flex items-center gap-4">
         {
           social.map(({ label, href, Icon }) => (
-            <a aria-label={label} class="text-ink hover:text-hover no-underline" href={href} rel="noopener noreferrer" target="_blank">
+            <a aria-label={label} class="text-ink hover:text-hover pointer-coarse:-m-2 pointer-coarse:p-2 no-underline" href={href} rel="noopener noreferrer" target="_blank">
               <Icon class="block size-7" />
             </a>
           ))
         }
         <span class="relative">
           {/* The address is assembled on click, so it never sits in the page for scrapers. */}
-          <button aria-label="Copy email address" class="text-ink hover:text-hover block cursor-pointer border-0 bg-transparent p-0" data-email type="button">
+          <button aria-label="Copy email address" class="text-ink hover:text-hover pointer-coarse:-m-2 pointer-coarse:p-2 block cursor-pointer border-0 bg-transparent p-0" data-email type="button">
             <Mail class="block size-7" />
           </button>
           <output class="border-ink bg-panel absolute right-0 bottom-full mb-2 hidden rounded-xs border px-2 py-1 text-xs whitespace-nowrap shadow-[2px_2px_0_black]" data-email-status></output>

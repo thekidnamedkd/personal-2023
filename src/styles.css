@@ -32,8 +32,19 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   body {
@@ -42,10 +53,11 @@
 
   :is(h1, h2, h3) {
     @apply font-heading font-extrabold;
+    text-wrap: balance;
   }
 
   a {
-    @apply text-link hover:text-hover underline;
+    @apply text-link hover:text-hover active:text-hover underline;
   }
 
   :focus-visible {
@@ -53,8 +65,13 @@
   }
 }
 
+/* The current page's button reads as pressed in: inverted, same size, so nothing shifts between pages. */
 @utility retro-button {
-  @apply border-ink bg-panel text-ink hover:text-ink rounded-xs border px-3 py-2 text-base no-underline hover:bg-neutral-100;
+  @apply border-ink bg-panel text-ink hover:text-ink active:bg-window rounded-xs border px-3 py-2 text-base no-underline hover:bg-neutral-100 pointer-coarse:py-2.5;
+
+  &[aria-current="page"] {
+    @apply bg-ink text-panel;
+  }
 }
 
 @utility retro-scrollbar {
